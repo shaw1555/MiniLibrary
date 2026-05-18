@@ -1,0 +1,16 @@
+sequenceDiagram
+  actor User
+  participant Handler as LendCopyHandler
+  participant MemberRepo as IMemberRepository
+  participant CopyRepo as IBookCopyRepository
+  participant Copy as BookCopy
+
+  User->>Handler: LendCopyCommand
+  Handler->>MemberRepo: GetByIdAsync(memberId)
+  MemberRepo-->>Handler: Member
+  Handler->>CopyRepo: GetByIdAsync(copyId)
+  CopyRepo-->>Handler: BookCopy
+  Handler->>Copy: Lend(memberId, dueDate, lendDate)
+  Note over Copy: Domain rules
+  Handler->>CopyRepo: SaveAsync(copy)
+  Handler-->>User: success

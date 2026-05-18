@@ -1,0 +1,44 @@
+classDiagram
+  class Member {
+    +MemberId Id
+    +MemberName Name
+    +Register()
+    +Rename()
+  }
+
+  class CatalogBook {
+    +CatalogBookId Id
+    +Isbn Isbn
+    +BookTitle Title
+  }
+
+  class BookCopy {
+    <<aggregate root>>
+    +CopyId Id
+    +CatalogBookId CatalogBookId
+    +IsAvailable
+    +Lend()
+    +Return()
+  }
+
+  class Loan {
+    <<entity in aggregate>>
+    +LoanId Id
+    +MemberId MemberId
+    +DueDate DueDate
+  }
+
+  class MemberId
+  class CopyId
+  class CatalogBookId
+  class Isbn
+  class DueDate
+
+  BookCopy "1" *-- "0..1" Loan : contains
+  BookCopy --> CatalogBookId : references
+  BookCopy ..> MemberId : on Lend
+  Member --> MemberId
+  Member --> MemberName
+  CatalogBook --> Isbn
+  CatalogBook --> BookTitle
+  Loan --> DueDate

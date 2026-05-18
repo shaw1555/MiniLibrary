@@ -1,0 +1,26 @@
+erDiagram
+  MEMBERS ||--o{ LOANS : borrows
+  BOOK_COPIES ||--o{ LOANS : has
+  CATALOG_BOOKS ||--o{ BOOK_COPIES : has
+
+  MEMBERS {
+    string id PK
+    string name
+  }
+  CATALOG_BOOKS {
+    string id PK
+    string isbn
+    string title
+  }
+  BOOK_COPIES {
+    string id PK
+    string catalog_book_id FK
+  }
+  LOANS {
+    string id PK
+    string copy_id FK
+    string member_id FK
+    date due_date
+    date lent_on
+    date returned_on
+  }

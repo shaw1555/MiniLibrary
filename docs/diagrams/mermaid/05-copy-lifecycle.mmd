@@ -1,0 +1,6 @@
+stateDiagram-v2
+  [*] --> Available : AddCopy
+  Available --> OnLoan : Lend
+  OnLoan --> Available : Return
+  OnLoan --> OnLoan : Lend rejected
+  Available --> Available : Return rejected

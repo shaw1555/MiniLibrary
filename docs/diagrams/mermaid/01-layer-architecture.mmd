@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph presentation [Presentation - Step 7+]
+    CLI[CLI / API / UI]
+  end
+
+  subgraph application [Application]
+    H1[RegisterMemberHandler]
+    H2[AddCatalogBookHandler]
+    H3[AddBookCopyHandler]
+    H4[LendCopyHandler]
+    H5[ReturnCopyHandler]
+  end
+
+  subgraph domain [Domain]
+    E[Entities and aggregates]
+    VO[Value objects]
+    P[Repository interfaces]
+  end
+
+  subgraph infrastructure [Infrastructure]
+    IM[InMemoryRepositories]
+    DB[(SQL or EF - later)]
+  end
+
+  CLI --> H1 & H2 & H3 & H4 & H5
+  H1 & H2 & H3 & H4 & H5 --> E & VO
+  H1 & H2 & H3 & H4 & H5 --> P
+  IM -.implements.-> P
+  DB -.implements.-> P
+  IM --> E
